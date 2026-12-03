@@ -1,0 +1,197 @@
+{
+  "version": "R2026.2",
+  "cases": [
+    {
+      "id": "b001r",
+      "family": "Pores and Particles",
+      "model": "PDSP sphere representative",
+      "disposition": "recoverable",
+      "note": "recoverable broad-Q synthetic benchmark",
+      "array_prefix": "b001r"
+    },
+    {
+      "id": "b001u",
+      "family": "Pores and Particles",
+      "model": "PDSP sphere representative",
+      "disposition": "underidentified",
+      "note": "intentionally underidentified restricted-Q benchmark",
+      "array_prefix": "b001u"
+    },
+    {
+      "id": "b002r",
+      "family": "Random Two-Phase Media",
+      "model": "DAB representative",
+      "disposition": "recoverable",
+      "note": "recoverable broad-Q synthetic benchmark",
+      "array_prefix": "b002r"
+    },
+    {
+      "id": "b002u",
+      "family": "Random Two-Phase Media",
+      "model": "DAB representative",
+      "disposition": "underidentified",
+      "note": "intentionally underidentified restricted-Q benchmark",
+      "array_prefix": "b002u"
+    },
+    {
+      "id": "b003r",
+      "family": "Fractal Interfaces and Aggregates",
+      "model": "Mass-fractal representative",
+      "disposition": "recoverable",
+      "note": "recoverable broad-Q synthetic benchmark",
+      "array_prefix": "b003r"
+    },
+    {
+      "id": "b003u",
+      "family": "Fractal Interfaces and Aggregates",
+      "model": "Mass-fractal representative",
+      "disposition": "underidentified",
+      "note": "intentionally underidentified restricted-Q benchmark",
+      "array_prefix": "b003u"
+    },
+    {
+      "id": "b004r",
+      "family": "Hierarchical and Bicontinuous Media",
+      "model": "Teubner-Strey representative",
+      "disposition": "recoverable",
+      "note": "recoverable broad-Q synthetic benchmark",
+      "array_prefix": "b004r"
+    },
+    {
+      "id": "b004u",
+      "family": "Hierarchical and Bicontinuous Media",
+      "model": "Teubner-Strey representative",
+      "disposition": "underidentified",
+      "note": "intentionally underidentified restricted-Q benchmark",
+      "array_prefix": "b004u"
+    },
+    {
+      "id": "b005r",
+      "family": "Core-Shell, Coatings, and Adsorbed Layers",
+      "model": "Core-shell sphere representative",
+      "disposition": "recoverable",
+      "note": "recoverable broad-Q synthetic benchmark",
+      "array_prefix": "b005r"
+    },
+    {
+      "id": "b005u",
+      "family": "Core-Shell, Coatings, and Adsorbed Layers",
+      "model": "Core-shell sphere representative",
+      "disposition": "underidentified",
+      "note": "intentionally underidentified restricted-Q benchmark",
+      "array_prefix": "b005u"
+    },
+    {
+      "id": "b006r",
+      "family": "Layered, Slit-Pore, and Clay Structures",
+      "model": "Finite stack representative",
+      "disposition": "recoverable",
+      "note": "recoverable broad-Q synthetic benchmark",
+      "array_prefix": "b006r"
+    },
+    {
+      "id": "b006u",
+      "family": "Layered, Slit-Pore, and Clay Structures",
+      "model": "Finite stack representative",
+      "disposition": "underidentified",
+      "note": "intentionally underidentified restricted-Q benchmark",
+      "array_prefix": "b006u"
+    },
+    {
+      "id": "b007r",
+      "family": "Pore Spatial Correlations and Interactions",
+      "model": "Hard-sphere interaction representative",
+      "disposition": "recoverable",
+      "note": "recoverable broad-Q synthetic benchmark",
+      "array_prefix": "b007r"
+    },
+    {
+      "id": "b007u",
+      "family": "Pore Spatial Correlations and Interactions",
+      "model": "Hard-sphere interaction representative",
+      "disposition": "underidentified",
+      "note": "intentionally underidentified restricted-Q benchmark",
+      "array_prefix": "b007u"
+    },
+    {
+      "id": "b008r",
+      "family": "Multiphase and Contrast-Variation Media",
+      "model": "Reference-assisted correlation representative",
+      "disposition": "recoverable",
+      "note": "recoverable broad-Q synthetic benchmark",
+      "array_prefix": "b008r"
+    },
+    {
+      "id": "b008u",
+      "family": "Multiphase and Contrast-Variation Media",
+      "model": "Reference-assisted correlation representative",
+      "disposition": "underidentified",
+      "note": "intentionally underidentified restricted-Q benchmark",
+      "array_prefix": "b008u"
+    },
+    {
+      "id": "b009r",
+      "family": "P-T Exsolution/Dissolution Systems",
+      "model": "Free-gas exsolution/dissolution representative",
+      "disposition": "recoverable",
+      "note": "recoverable broad-Q synthetic benchmark",
+      "array_prefix": "b009r"
+    },
+    {
+      "id": "b009u",
+      "family": "P-T Exsolution/Dissolution Systems",
+      "model": "Free-gas exsolution/dissolution representative",
+      "disposition": "underidentified",
+      "note": "intentionally underidentified restricted-Q benchmark",
+      "array_prefix": "b009u"
+    },
+    {
+      "id": "b010r",
+      "family": "Composite and Multicontinuum Media",
+      "model": "Three pore-band representative",
+      "disposition": "recoverable",
+      "note": "recoverable broad-Q synthetic benchmark",
+      "array_prefix": "b010r"
+    },
+    {
+      "id": "b010u",
+      "family": "Composite and Multicontinuum Media",
+      "model": "Three pore-band representative",
+      "disposition": "underidentified",
+      "note": "intentionally underidentified restricted-Q benchmark",
+      "array_prefix": "b010u"
+    },
+    {
+      "id": "b011r",
+      "family": "Real-Space Porous-Media Analysis",
+      "model": "Finite-object transform representative",
+      "disposition": "recoverable",
+      "note": "recoverable broad-Q synthetic benchmark",
+      "array_prefix": "b011r"
+    },
+    {
+      "id": "b011u",
+      "family": "Real-Space Porous-Media Analysis",
+      "model": "Finite-object transform representative",
+      "disposition": "underidentified",
+      "note": "intentionally underidentified restricted-Q benchmark",
+      "array_prefix": "b011u"
+    },
+    {
+      "id": "b012r",
+      "family": "P-T Sorption Systems",
+      "model": "Free-gas plus sorbed-layer representative",
+      "disposition": "recoverable",
+      "note": "recoverable broad-Q synthetic benchmark",
+      "array_prefix": "b012r"
+    },
+    {
+      "id": "b012u",
+      "family": "P-T Sorption Systems",
+      "model": "Free-gas plus sorbed-layer representative",
+      "disposition": "underidentified",
+      "note": "intentionally underidentified restricted-Q benchmark",
+      "array_prefix": "b012u"
+    }
+  ]
+}

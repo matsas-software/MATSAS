@@ -1,0 +1,18 @@
+VSVersionInfo(
+  ffi=FixedFileInfo(filevers=(2026, 1, 0, 0), prodvers=(2026, 1, 0, 0), mask=0x3f, flags=0x0, OS=0x40004, fileType=0x1, subtype=0x0, date=(0, 0)),
+  kids=[
+    StringFileInfo([
+      StringTable(u'040904B0', [
+        StringStruct(u'CompanyName', u'MATSAS'),
+        StringStruct(u'FileDescription', u'MATSAS conventional SANS and SAXS analysis'),
+        StringStruct(u'FileVersion', u'2026.1.0'),
+        StringStruct(u'InternalName', u'MATSAS'),
+        StringStruct(u'LegalCopyright', u'Developed by Amirsaman Rezaeyan'),
+        StringStruct(u'OriginalFilename', u'MATSAS.exe'),
+        StringStruct(u'ProductName', u'MATSAS'),
+        StringStruct(u'ProductVersion', u'R2026.1')
+      ])
+    ]),
+    VarFileInfo([VarStruct(u'Translation', [1033, 1200])])
+  ]
+)

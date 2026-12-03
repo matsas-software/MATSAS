@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.build_venv/
+/build/
+/dist/
+
+# Build and test output (release executables are published as GitHub Release assets)
+build/
+dist/
+*.log
+Thumbs.db
+.DS_Store
+# Third-party example datasets are not redistributed in this repository
+examples/real_data/
+
+# Internal development notes are not published
+NOVELTY_AUDIT_FINITE_SHALE_PORE.md
+PRIOR_ART_CORRELATION_PEAK.md
+BLACK_RUFF_CORRECTION_REPORT.md
+MIGRATION_NOTES_R2026_2.md
+/QUALIFICATION_*.md
+qualification/
+/FINAL_QUALIFICATION_REPORT.md
+/QUALIFICATION.txt

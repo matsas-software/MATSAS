@@ -1,0 +1,4 @@
+name,pressure_MPa,temperature_C,SLD1,SLD2,SLD3
+sandstone_2.4MPa,2.4,50.0,4.17,6.2,0.3
+sandstone_1.5MPa,1.5,50.0,4.17,6.2,0.3
+sandstone_0.7MPa,0.7,50.0,4.17,6.2,0.3
