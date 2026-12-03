@@ -1,0 +1,113 @@
+name: Build macOS and Linux releases
+
+# Builds MATSAS for macOS (Apple silicon) and Linux (x86_64) with PyInstaller
+# and attaches the archives to a GitHub release.
+#
+# - Runs automatically when a release is published.
+# - Can be run by hand from the Actions tab ("Run workflow") for an existing
+#   release tag such as R2026.1.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to attach the builds to"
+        required: true
+        default: "R2026.1"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build (${{ matrix.label }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            label: macOS_arm64
+          - os: ubuntu-22.04
+            label: Linux_x86_64
+
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+
+    steps:
+      - name: Check out the source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Linux system packages
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tk8.6 libtk8.6 xvfb
+
+      - name: Install Python packages
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt -r requirements-build.txt
+          python -c "import tkinter; tkinter.Tcl(); print('Tk', tkinter.TkVersion)"
+
+      - name: Build with PyInstaller
+        run: python -m PyInstaller --noconfirm --clean MATSAS_unix.spec
+
+      - name: Start-up check (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          ./dist/MATSAS.app/Contents/MacOS/MATSAS &
+          APP_PID=$!
+          sleep 45
+          if ! kill -0 "$APP_PID" 2>/dev/null; then
+            echo "MATSAS exited during start-up"
+            exit 1
+          fi
+          kill "$APP_PID"
+
+      - name: Start-up check (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          xvfb-run -a ./dist/MATSAS/MATSAS &
+          sleep 45
+          if ! pgrep -f "dist/MATSAS/MATSAS" >/dev/null; then
+            echo "MATSAS exited during start-up"
+            exit 1
+          fi
+          pkill -f "dist/MATSAS/MATSAS" || true
+
+      - name: Package (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          ditto -c -k --sequesterRsrc --keepParent dist/MATSAS.app "MATSAS_${TAG}_${{ matrix.label }}.zip"
+          echo "ASSET=MATSAS_${TAG}_${{ matrix.label }}.zip" >> "$GITHUB_ENV"
+
+      - name: Package (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          tar -C dist -czf "MATSAS_${TAG}_${{ matrix.label }}.tar.gz" MATSAS
+          echo "ASSET=MATSAS_${TAG}_${{ matrix.label }}.tar.gz" >> "$GITHUB_ENV"
+
+      - name: Checksum
+        run: shasum -a 256 "$ASSET" | tee "$ASSET.sha256"
+
+      - name: Keep a copy as a workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MATSAS_${{ env.TAG }}_${{ matrix.label }}
+          path: |
+            ${{ env.ASSET }}
+            ${{ env.ASSET }}.sha256
+          retention-days: 14
+
+      - name: Attach to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" "$ASSET" --clobber --repo "$GITHUB_REPOSITORY"
