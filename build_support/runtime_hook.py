@@ -1,7 +1,8 @@
-"""Runtime environment settings for the frozen Windows application."""
+"""Runtime environment settings for the frozen application (Windows, macOS and Linux)."""
 
 from __future__ import annotations
 
+import logging
 import os
 import tempfile
 from pathlib import Path
@@ -20,3 +21,8 @@ if os.name == "nt":
         )
     except Exception:  # noqa: BLE001, S110
         pass
+else:
+    # The default plot fonts (Segoe UI) exist only on Windows. On macOS and
+    # Linux matplotlib falls back to DejaVu Sans; silence the repeated
+    # "findfont" warnings that the fallback would otherwise print.
+    logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)

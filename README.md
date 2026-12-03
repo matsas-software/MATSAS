@@ -4,10 +4,14 @@ MATSAS is a desktop environment for reduced one-dimensional small-angle scatteri
 
 ## Download
 
-Windows builds of R2026.1 are on the [Releases page](https://github.com/matsas-software/matsas/releases/latest):
+Builds of R2026.1 are on the [Releases page](https://github.com/matsas-software/matsas/releases/latest):
 
-- `MATSAS_R2026.1_Windows.zip` contains the single-file `MATSAS.exe`. Unzip and double-click it. It is the simplest option but takes about 30 s to start.
-- `MATSAS_R2026.1_Windows_folder.zip` contains the folder build. Unzip the whole folder and run `MATSAS.exe` inside it. It starts in about 15 s.
+- **Windows:** `MATSAS_R2026.1_Windows.zip` contains the single-file `MATSAS.exe`. Unzip and double-click it. It is the simplest option but takes about 30 s to start.
+- **Windows:** `MATSAS_R2026.1_Windows_folder.zip` contains the folder build. Unzip the whole folder and run `MATSAS.exe` inside it. It starts in about 15 s.
+- **macOS (Apple silicon):** `MATSAS_R2026.1_macOS_arm64.zip` contains `MATSAS.app`. Unzip it and move `MATSAS.app` to Applications.
+- **Linux (x86_64):** `MATSAS_R2026.1_Linux_x86_64.tar.gz` contains a `MATSAS` folder. Extract it and run `MATSAS/MATSAS`. Tk must be installed (for example `sudo apt install tk8.6` on Debian or Ubuntu).
+
+The macOS app is not signed with an Apple Developer ID, so macOS blocks it the first time. Right-click (or Control-click) `MATSAS.app` and choose **Open**, then **Open** again. On recent macOS versions, open **System Settings → Privacy & Security** and click **Open Anyway** instead. If macOS reports that the app is damaged, run `xattr -dr com.apple.quarantine /Applications/MATSAS.app` in Terminal once. Windows SmartScreen may also warn because the Windows builds are not code-signed; choose **More info** and then **Run anyway**.
 
 To run from source instead, install Python 3.11 or newer and the packages in `requirements.txt`, then run `python app.py` in this folder.
 
